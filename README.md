@@ -10,11 +10,11 @@ A local rate limiter that sits between an agent harness (opencode, Claude Code, 
 **Solution:** A transparent HTTP proxy that paces requests (queues instead of failing) and enforces a daily budget with a readable refusal message — plus an opencode plugin that makes the ceiling legible to the agent itself.
 
 ```
-┌─────────────┐     HTTP      ┌──────────────────┐     HTTPS      ┌─────────────────┐
-│  opencode   │ ────────────▶│  harness-limiter │ ─────────────▶ │  api.openrouter.ai  │
-│  (or any    │  (baseURL)    │  :8787           │  (injects key) │  (OpenRouter)     │
-│   client)   │               │  - queues @ rpm  │                │                   │
-└─────────────┘               │  - caps daily    │                └─────────────────┘
+┌─────────────┐     HTTP      ┌──────────────────┐     HTTPS      ┌─────────────────────┐
+│  opencode   │ ───────────>  │  harness-limiter │ ─────────────> │  api.openrouter.ai  │
+│  (or any    │  (baseURL)    │  :8787           │  (injects key) │  (OpenRouter)       │
+│   client)   │               │  - queues @ rpm  │                │                     │
+└─────────────┘               │  - caps daily    │                └─────────────────────┘
                               │  - alerts on cap │
                               └──────────────────┘
 ```
