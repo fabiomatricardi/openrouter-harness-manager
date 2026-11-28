@@ -11,7 +11,7 @@ A local rate limiter that sits between an agent harness (opencode, Claude Code, 
 
 ```
 ┌─────────────┐     HTTP      ┌──────────────────┐     HTTPS      ┌─────────────────┐
-│  opencode   │ ────────────▶ │  harness-limiter │ ─────────────▶ │  api.openrouter.ai  │
+│  opencode   │ ────────────▶│  harness-limiter │ ─────────────▶ │  api.openrouter.ai  │
 │  (or any    │  (baseURL)    │  :8787           │  (injects key) │  (OpenRouter)     │
 │   client)   │               │  - queues @ rpm  │                │                   │
 └─────────────┘               │  - caps daily    │                └─────────────────┘
@@ -230,6 +230,40 @@ Key findings:
 - The `$10 credit purchase` threshold unlocks 1,000/day (from 50/day)
 
 Full details in [`PLAN.md`](PLAN.md) and parent [`../RESULTS.md`](../RESULTS.md).
+
+---
+
+## Replay Artifacts (Recorded Demo)
+
+The `replay/` folder contains the recorded scenario: an opencode agent runs through the limiter, hits the daily cap, and the model explains the ceiling.
+
+| Artifact | Description |
+|----------|-------------|
+| **fig1-the-queue.png** | The queue: 3 requests waited up to 6.4s — 0 errors. The limiter paces the agent, it does not break it. |
+| **fig2-the-message.png** | The ceiling is readable: opencode shows the 429 message, and the model explains it to the user. |
+| **replay.gif** | Animated replay (5.9s, 192 KB) — frame 1 carries the claim. |
+| **replay.mp4** | MP4 master (6.0s, 50 KB) for embedding. |
+
+<p align="center">
+  <img src="replay/fig1-the-queue.png" alt="fig1-the-queue: The queue paces requests" width="600"/><br/>
+  <em>fig1 — The queue: 3 requests waited up to 6.4s, 0 errors</em>
+</p>
+
+<p align="center">
+  <img src="replay/fig2-the-message.png" alt="fig2-the-message: The ceiling is readable" width="600"/><br/>
+  <em>fig2 — The ceiling is readable: opencode shows the message, model explains it</em>
+</p>
+
+<p align="center">
+  <img src="replay/replay.gif" alt="replay: animated demo" width="600"/><br/>
+  <em>Animated replay — frame 1 carries the claim (Outlook-safe)</em>
+</p>
+
+Run the scenario yourself:
+```bash
+python scripts/replay_scenario.py
+# Output in replay/: transcripts, limiter.jsonl, session.json, results.json
+```
 
 ---
 
