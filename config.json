@@ -1,0 +1,10 @@
+{
+  "host": "127.0.0.1",
+  "port": 8787,
+  "upstream": "https://openrouter.ai",
+  "rpm": 18,
+  "daily_cap": 920,
+  "scope": "free",
+  "alert": "msg",
+  "request_timeout": 600
+}

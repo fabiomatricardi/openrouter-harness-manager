@@ -1,0 +1,38 @@
+// Project-scoped OpenCode instance for the harness-limiter.
+//
+// Nothing global is touched: this file lives in .opencode/ inside the experiment folder, and it
+// is the ONLY configuration this instance needs. Start OpenCode from this directory and the
+// limiter is in the path.
+//
+// The API key is a placeholder on purpose. The real key never enters OpenCode's config: it stays
+// in ../.env (gitignored) and harness-limiter injects it on the way out. All this instance needs
+// is a plausible-looking string to put in the Authorization header.
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+
+  "providers": {
+    "openrouter": {
+      "name": "OpenRouter via harness-limiter",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8787/api/v1",
+        "apiKey": "local-limiter"
+      },
+      "models": {
+        "nvidia/nemotron-3.5-super-vl:free": {
+          "modelID": "nvidia/nemotron-3.5-super-vl:free",
+          "name": "Nemotron 3.5 Super VL (free, through the limiter)"
+        }
+      },
+      // no "models" block on purpose: the model already exists in opencode's catalog, and
+      // declaring it here made opencode merge the CATALOG's settings over the provider's —
+      // which silently dropped our baseURL.
+    }
+  },
+
+  // The plugin under .opencode/plugins/ loads automatically — no "plugins" entry needed.
+  // It does two things only OpenCode can do: veto the retry of our own refusal, and tell the
+  // MODEL that the budget is spent so it can say so instead of looping.
+}
