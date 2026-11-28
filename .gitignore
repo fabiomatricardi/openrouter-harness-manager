@@ -38,11 +38,16 @@ requests.jsonl
 .DS_Store
 Thumbs.db
 
-# Replay artifacts (generated, not source)
-replay/
-*.png
-*.gif
-*.mp4
+# Replay artifacts - KEEP the rendered artifacts (PNG, GIF, MP4)
+# IGNORE the raw data (JSONL, session exports, transcripts, state)
+replay/*.jsonl
+replay/*.json
+replay/*.txt
+replay/state.json
+replay/src/
+!replay/*.png
+!replay/*.gif
+!replay/*.mp4
 
 # Node modules (plugin dependencies)
 .opencode/plugins/opencode-local-cap/node_modules/
